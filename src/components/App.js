@@ -62,10 +62,10 @@ const App = () => {
 
     return (
         <div>
-            <div className="review-heading">
+            <div id="review-heading">
                 <h1>Our Reviews</h1>
             </div>
-            <div className="reviews">
+            <div className="review">
                 <Card config={data[index]} />
             </div>
             <div className="button">
@@ -74,7 +74,7 @@ const App = () => {
             </div>
 
             <div className='random'>
-                <button onClick={handleSuprise}>Suprise me!</button>
+                <button className='random-btn' onClick={handleSuprise}>Suprise me</button>
             </div>
         </div>
     )

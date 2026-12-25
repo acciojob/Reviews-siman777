@@ -5,10 +5,10 @@ const Card = (props) => {
     console.log(props)
   return (
     <div>
-        <p className='author'>{name}</p>
+        <p className='author' id={`author-${id}`}>{name}</p>
         <p className='job'>{job}</p>
         <p className='info'>{text}</p>
-        <img className="person image" src={image} alt="Person" />
+        <img className="person-img" src={image} alt="Person" />
     </div>
   )
 }
