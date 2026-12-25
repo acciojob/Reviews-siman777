@@ -41,18 +41,18 @@ const App = () => {
         },
     ];
 
-    const [curr, Setcurr] = useState(0);
+    const [index, SetIndex] = useState(0);
     const handleNext = () => {
-        if (curr < data.length-1) {
-            Setcurr(curr + 1);
+        if (index < data.length-1) {
+            SetIndex(index + 1);
         }
-        console.log(curr)
+        console.log(index)
     }
     const handlePrev = () => {
-        if (curr > 0) {
-            Setcurr(curr - 1);
+        if (index > 0) {
+            SetIndex(index - 1);
         }
-        console.log(curr)
+        console.log(index)
     }
     return (
         <div>
@@ -60,7 +60,7 @@ const App = () => {
                 <h1>Our Reviews</h1>
             </div>
             <div id="reviews">
-                <Card config={data[curr]} />
+                <Card config={data[index]} />
             </div>
             <div id="button">
                 <button onClick={handlePrev}>Previous</button>
