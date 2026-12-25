@@ -1,7 +1,7 @@
 import React from 'react'
 
 const Card = (props) => { 
-    const {name,job,text,image}=props;
+    const { id, name, job, text, image } = props.config;
     console.log(props)
   return (
     <div>

@@ -54,17 +54,30 @@ const App = () => {
         }
         console.log(index)
     }
+
+    const [randomIndex,SetrandomIndex]=useState(-1);
+    const handleSuprise=()=>{
+        const random=Math.floor(Math.random()*(data.length-1));
+        SetrandomIndex(random);
+    }
+
     return (
         <div>
-            <div id="review-heading">
+            <div className="review-heading">
                 <h1>Our Reviews</h1>
             </div>
-            <div id="reviews">
+            <div className="reviews">
                 <Card config={data[index]} />
             </div>
-            <div id="button">
-                <button onClick={handlePrev}>Previous</button>
-                <button onClick={handleNext}>Next</button>
+            <div className="button">
+                <button className="prev-btn" onClick={handlePrev}>Previous</button>
+                <button className="next-btn" onClick={handleNext}>Next</button>
+            </div>
+
+            <div className='random'>
+                <h2>Suprise Profile</h2>
+                { randomIndex>=0 && randomIndex<data.length && <Card config={data[randomIndex]}/>}
+                <button onClick={handleSuprise}>Suprise me!</button>
             </div>
         </div>
     )
