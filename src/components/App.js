@@ -43,7 +43,7 @@ const App = () => {
 
     const [index, SetIndex] = useState(0);
     const handleNext = () => {
-        if (index < data.length-1) {
+        if (index < data.length - 1) {
             SetIndex(index + 1);
         }
         console.log(index)
@@ -55,8 +55,12 @@ const App = () => {
         console.log(index)
     }
 
-    const handleSuprise=()=>{
-        const random=Math.floor(Math.random()*(data.length-1));
+    const handleSuprise = () => {
+        let random;
+        do {
+            random = Math.floor(Math.random() * data.length);
+        } while (random === index);
+
         SetIndex(random);
     }
 
@@ -74,7 +78,7 @@ const App = () => {
             </div>
 
             <div className='random'>
-                <button className='random-btn' onClick={handleSuprise}>Suprise me</button>
+                <button className='random-btn' onClick={handleSuprise}>Surprise me</button>
             </div>
         </div>
     )
